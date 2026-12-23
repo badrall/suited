@@ -1833,6 +1833,79 @@ h5:first-child {
   color: var(--ink-muted);
 }
 
+/* Code d'accès (reviewers, testeurs) : lien texte volontairement discret, puis champ + « Valider » compact.
+   Sur la carte crème du paywall : textes en --ink / --ink-muted. */
+.paywall-code-link {
+  display: block;
+  margin: 0 auto 10px;
+  padding: 6px 10px;
+  background: none;
+  border: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  opacity: 0.75;
+  cursor: pointer;
+}
+.paywall-code {
+  margin: 0 0 12px;
+}
+.paywall-code-row {
+  display: flex;
+  gap: 8px;
+}
+.paywall-code-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--cream);
+  border: 1px solid var(--cream-2);
+  border-radius: 10px;
+  outline: none;
+}
+.paywall-code-row input::placeholder {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.paywall-code-row input:focus {
+  border-color: var(--gold);
+}
+.paywall-code-row button {
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--cream);
+  background: var(--green-d);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.paywall-code-row button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.paywall-code-msg {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+.paywall-code-msg.err {
+  color: var(--red);
+}
+.paywall-code-msg.ok {
+  margin-top: 0;
+  padding: 10px 0;
+  color: var(--green-d);
+}
+
 /* Petit cadenas doré (badge « premium ») sur une ligne ou une box verrouillée. */
 .lock-badge {
   display: inline-flex;

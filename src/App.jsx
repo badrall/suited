@@ -26,15 +26,26 @@ export default function App() {
   // Point d'entrée unique des sessions : c'est ici que le gate premium s'applique (spot verrouillé, cap du jour).
   function startSession(config) {
     const state = loadState()
+    // pendingConfig : la session demandée, rejouée après un déblocage par code d'accès.
     if (config.spot && isSpotPremium(config.spot) && !isPremium()) {
-      setPaywall({ reason: 'premium-spot' })
+      setPaywall({ reason: 'premium-spot', pendingConfig: config })
       return
     }
     if (!canStartSession(state)) {
-      setPaywall({ reason: 'daily-limit' })
+      setPaywall({ reason: 'daily-limit', pendingConfig: config })
       return
     }
+    setPaywall(null)
     setSessionConfig(config)
+  }
+
+  // Déblocage par code dans le paywall : on ferme, on force Accueil/Séries/Progrès à relire l'état premium
+  // (cadenas, note de cap), puis on rejoue la session demandée en repassant par le gate centralisé.
+  function handlePaywallUnlocked() {
+    const pending = paywall?.pendingConfig
+    setPaywall(null)
+    setRefreshTick((t) => t + 1)
+    if (pending) startSession(pending)
   }
 
   function endSession() {
@@ -87,7 +98,9 @@ export default function App() {
           </>
         )}
       </JargonNavigationProvider>
-      {paywall && <Paywall reason={paywall.reason} onClose={() => setPaywall(null)} />}
+      {paywall && (
+        <Paywall reason={paywall.reason} onClose={() => setPaywall(null)} onUnlocked={handlePaywallUnlocked} />
+      )}
     </div>
   )
 }

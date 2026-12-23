@@ -117,7 +117,9 @@ export default function Charts() {
 
   function enterMode(nextMode) {
     // « Teste-toi » est premium ; « Les grilles » reste 100 % gratuit.
-    if (nextMode === 'quiz' && !premium) {
+    // isPremium() relu à l'appel (et non `premium` du rendu) : après un déblocage par code dans le
+    // paywall, on entre dans le quiz immédiatement.
+    if (nextMode === 'quiz' && !isPremium()) {
       setShowPaywall(true)
       return
     }
@@ -200,7 +202,16 @@ export default function Charts() {
           <QuizVisual />
         </button>
 
-        {showPaywall && <Paywall reason="premium-feature" onClose={() => setShowPaywall(false)} />}
+        {showPaywall && (
+          <Paywall
+            reason="premium-feature"
+            onClose={() => setShowPaywall(false)}
+            onUnlocked={() => {
+              setShowPaywall(false)
+              enterMode('quiz')
+            }}
+          />
+        )}
       </div>
     )
   }
