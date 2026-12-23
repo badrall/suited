@@ -17,6 +17,7 @@ import {
   daysUntilOnboardingRetake,
 } from '../lib/storage'
 import { isPremium, setPremium } from '../lib/premium'
+import { PRIVACY_URL } from '../lib/legal'
 import { estimateLevel } from '../lib/levelEstimator'
 import { getNotificationPermission, requestNotificationPermission, scheduleDailyReminder } from '../lib/notifications'
 import { ALL_HERO_GROUPS, SPOTS, SPOT_LABELS } from '../lib/hands'
@@ -192,6 +193,12 @@ export default function Progress({ onRetakeOnboarding }) {
           DEV : premium {isPremium() ? 'ON' : 'OFF'}
         </button>
       )}
+
+      {/* Lien confidentialité volontairement très discret (dernière ligne de l'écran). target=_blank :
+          en natif (Capacitor), la page s'ouvre dans le navigateur du téléphone sans remplacer l'app. */}
+      <a className="legal-link" href={PRIVACY_URL} target="_blank" rel="noopener noreferrer">
+        Confidentialité
+      </a>
     </div>
   )
 }

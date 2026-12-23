@@ -1,6 +1,8 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Capacitor } from '@capacitor/core'
+// Polices embarquées (latin + latin-ext), avant les styles qui les utilisent.
+import './fonts.css'
 import './index.css'
 import App from './App.jsx'
 import { applyPremiumUrlOverride } from './lib/premium'

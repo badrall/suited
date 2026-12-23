@@ -1875,3 +1875,16 @@ h5:first-child {
   font-weight: 700;
   color: var(--text-muted);
 }
+
+/* Lien Confidentialité (bas de Progrès) : volontairement discret, cliquable mais qui se fait oublier.
+   Reste au-dessus du ruban grâce au padding réservé de .screen (règle :has ci-dessus). */
+.legal-link {
+  align-self: center;
+  margin-top: 36px;
+  padding: 6px 10px; /* zone de tap confortable sans grossir le texte */
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  opacity: 0.6;
+  text-decoration: none;
+}
